@@ -1,0 +1,195 @@
+/* Custom CSS to match the login page's aesthetic */
+
+:root {
+    --dark-panel: #2e2e2e;
+    --orange-panel: #f56d3b;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --form-background: #ffffff;
+    --border-color: #dcdcdc;
+    --input-focus: #f56d3b;
+    --button-bg: #ffffff;
+    --button-text: #f56d3b;
+    --transition: all 0.3s ease-in-out;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main-container {
+    display: flex;
+    min-height: 100vh;
+    flex-wrap: wrap;
+}
+
+.dashboard-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.panel-left {
+    background-color: var(--dark-panel);
+    color: var(--text-light);
+    flex: 1;
+    min-width: 300px;
+}
+
+.panel-content {
+    text-align: center;
+}
+
+.welcome-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.welcome-text {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.logout-btn {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: 2px solid var(--button-text);
+    padding: 10px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.logout-btn:hover {
+    background-color: var(--button-text);
+    color: var(--button-bg);
+}
+
+.panel-right {
+    background-color: var(--orange-panel);
+    flex: 2;
+    min-width: 400px;
+}
+
+.dashboard-forms {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-card {
+    background-color: var(--form-background);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+input[type="text"], textarea, select {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+input[type="text"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--input-focus);
+}
+
+.submit-btn {
+    background-color: var(--orange-panel);
+    color: var(--text-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    width: 100%;
+    transition: var(--transition);
+}
+
+.submit-btn:hover {
+    background-color: #d65c2b; /* Darker orange */
+}
+
+/* Accordion Styling for Q&A */
+.accordion-item {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+}
+
+.accordion-header:hover {
+    background-color: #f1f1f1;
+}
+
+.question-text {
+    margin: 0;
+    font-weight: 500;
+}
+
+.toggle-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.accordion-header.active .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 15px;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.accordion-content.open {
+    max-height: 200px; /* Adjust as needed */
+    padding: 15px;
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+    .panel-left, .panel-right {
+        min-width: 100%;
+    }
+}

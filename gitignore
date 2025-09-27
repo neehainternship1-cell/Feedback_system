@@ -1,0 +1,17 @@
+# Python specific
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Database files
+user_data.db
+
+# Machine Learning models and vectorizers
+# The models folder should generally be ignored unless absolutely necessary
+# You can push the models folder if it's small, but often it's too large.
+# If you want to push it, REMOVE the line below.
+models/
+
+# Operating System files
+.DS_Store

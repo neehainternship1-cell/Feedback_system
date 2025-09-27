@@ -1,0 +1,6 @@
+target,ids,date,flag,user,text
+1,1467810369,Mon Apr 06 22:19:45 PST 2009,NO_QUERY,user_A,The course was excellent and very helpful.
+-1,1467811000,Mon Apr 06 22:20:00 PST 2009,NO_QUERY,user_B,I am very unhappy with the content of the course.
+1,1467811193,Mon Apr 06 22:20:10 PST 2009,NO_QUERY,user_C,The instructor explained the concepts very clearly.
+-1,1467812000,Mon Apr 06 22:21:00 PST 2009,NO_QUERY,user_D,The pace of the lectures was too fast for me to follow.
+1,1467812500,Mon Apr 06 22:22:00 PST 2009,NO_QUERY,user_E,I highly recommend this class to other students.

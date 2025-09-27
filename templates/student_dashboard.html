@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1 class="logo">Student Dashboard</h1>
+            <a href="/logout" class="btn logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <form action="/submit_all_feedback" method="post">
+            <section class="feedback-section">
+                <h2>Submit General Feedback</h2>
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="department">Department:</label>
+                        <input type="text" name="department" id="department" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback_text">Your Feedback:</label>
+                        <textarea name="feedback_text" id="feedback_text" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="rating">Rating:</label>
+                        <select name="rating" id="rating" required>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Poor</option>
+                            <option value="1">1 - Terrible</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="qna-section">
+                <h2>Course Feedback Questions</h2>
+                <div class="form-container">
+                    {% for q_id, q_text in questions %}
+                    <div class="question-item">
+                        <p class="question-text">{{ q_text }}</p>
+                        <div class="form-group">
+                            <label for="q{{ q_id }}">Your Answer:</label>
+                            <input type="text" name="q{{ q_id }}" id="q{{ q_id }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="sentiment_q{{ q_id }}">Sentiment:</label>
+                            <select name="sentiment_q{{ q_id }}" id="sentiment_q{{ q_id }}" required>
+                                <option value="Very Satisfied">Very Satisfied</option>
+                                <option value="Moderately Satisfied">Moderately Satisfied</option>
+                                <option value="Not Satisfied">Not Satisfied</option>
+                            </select>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            <button type="submit" class="btn submit-btn">Submit All Feedback</button>
+        </form>
+    </main>
+</body>
+</html>
